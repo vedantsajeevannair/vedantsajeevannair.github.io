@@ -122,6 +122,18 @@ figcaption { margin-bottom: 1.25rem; }
 .job p { margin-top: 0.5rem; max-width: 65ch; color: var(--muted); }
 .job .when { margin-top: 0.3rem; }
 
+/* About page */
+.me { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 2.5rem; }
+.lead p { font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.45; letter-spacing: -0.015em; max-width: 32ch; }
+.lead p + p { margin-top: 1.25rem; color: var(--muted); }
+.facts { background: var(--panel); border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: auto 1fr; gap: 1.1rem 2rem; }
+.facts dt { color: var(--accent); }
+.area { align-items: start; }
+.area h3 { display: flex; align-items: center; gap: 0.9rem; font-size: 1.25rem; }
+.area .icon { width: 28px; height: 28px; flex: none; }
+.area p { margin-top: 0; }
+.now { font-size: 1.2rem; color: var(--muted); max-width: 60ch; margin-bottom: 2rem; }
+
 /* Certificates: column widths match each image's shape, so all three are the same height */
 .certs { display: grid; grid-template-columns: 1.414fr 1fr 0.773fr; gap: 2rem; }
 .certs img { width: 100%; transition: transform 0.25s; }
@@ -163,7 +175,10 @@ figcaption { margin-bottom: 1.25rem; }
 }
 @media (max-width: 800px) {
   .wrap { width: calc(100% - 2.5rem); }
-  .hero, .about, .pair, .vayu, .small, .mini, .shots, .big .text, .job, .contact, .certs { grid-template-columns: 1fr; }
+  .hero, .about, .me, .pair, .vayu, .small, .mini, .shots, .big .text, .job, .contact, .certs { grid-template-columns: 1fr; }
+  .me { gap: 2.5rem; }
+  .facts { grid-template-columns: 1fr; gap: 0.2rem; }
+  .facts dd + dt { margin-top: 0.9rem; }
   .about { gap: 2.75rem; padding-block: 0 3.5rem; }
   .hero { gap: 3rem; padding-block: 3rem; }
   .hero p { font-size: 1.15rem; }
@@ -172,8 +187,9 @@ figcaption { margin-bottom: 1.25rem; }
   .vayu, .contact { gap: 2.25rem; }
   .page { padding-block: 3rem; }
   .tech { grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; }
-  nav.wrap { flex-wrap: wrap; height: auto; gap: 0 1.35rem; padding-block: 0.75rem 0.5rem; }
-  nav.wrap .name { width: 100%; }
+  nav.wrap { flex-wrap: wrap; height: auto; gap: 0 0.5rem; justify-content: space-between; padding-block: 0.75rem 0.5rem; }
+  nav.wrap a { font-size: 0.95rem; }
+  nav.wrap .name { width: 100%; font-size: 1.0625rem; }
 }
 
 /* Movement on load and scroll. Off for people who prefer less motion. */
