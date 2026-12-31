@@ -9,4 +9,4 @@ Built with plain HTML and CSS. There is no build step: open `index.html` in a br
 - `style.css` - colours, layout, mobile layout
 - `images/`, `icons/`, `fonts/` - pictures, skill icons and the font
 
-After changing `style.css`, raise the number in `style.css?v=5` in every HTML file, so browsers load the new version.
+After changing `style.css`, raise the number in `style.css?v=6` in every HTML file, so browsers load the new version.

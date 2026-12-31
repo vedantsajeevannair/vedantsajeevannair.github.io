@@ -97,11 +97,23 @@ figcaption { margin-bottom: 1.25rem; }
 .small { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; margin-top: 5.5rem; }
 .small img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; object-position: top; margin-bottom: 1.5rem; }
 
+.paper { margin-top: 2rem; padding: 1.75rem 2rem; background: var(--panel); border-radius: var(--radius); }
+.paper h3 { font-size: 1rem; font-weight: 450; letter-spacing: 0; color: var(--accent); }
+.project .paper p.paper-title { color: var(--text); font-size: 1.35rem; line-height: 1.3; letter-spacing: -0.02em; max-width: 46ch; }
+.project .paper p { max-width: 80ch; }
+
 /* Experience */
 .job { display: grid; grid-template-columns: 220px 1fr; gap: 0.5rem 3.5rem; }
 .job + .job { margin-top: 3rem; }
 .job p { margin-top: 0.5rem; max-width: 65ch; color: var(--muted); }
 .job .when { margin-top: 0.3rem; }
+
+/* Certificates: column widths match each image's shape, so all three are the same height */
+.certs { display: grid; grid-template-columns: 1.414fr 1fr 0.773fr; gap: 2rem; }
+.certs img { width: 100%; transition: transform 0.25s; }
+.certs a:hover img { transform: translateY(-4px); }
+.certs figcaption { margin: 1rem 0 0; color: var(--muted); font-size: 0.975rem; }
+.certs strong { display: block; color: var(--text); font-size: 1.15rem; font-weight: 450; }
 
 /* Contact */
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; background: var(--deep); border-radius: var(--radius); padding: clamp(1.5rem, 5vw, 4.5rem); }
@@ -139,7 +151,7 @@ figcaption { margin-bottom: 1.25rem; }
 }
 @media (max-width: 800px) {
   .wrap { width: calc(100% - 2.5rem); }
-  .hero, .pair, .vayu, .small, .big .text, .job, .contact { grid-template-columns: 1fr; }
+  .hero, .pair, .vayu, .small, .big .text, .job, .contact, .certs { grid-template-columns: 1fr; }
   .hero { gap: 3rem; padding-block: 3rem; }
   .hero p { font-size: 1.15rem; }
   .pair, .small { gap: 4rem; }
