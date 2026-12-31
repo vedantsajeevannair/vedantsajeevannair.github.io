@@ -39,9 +39,10 @@ section { padding-block: clamp(3rem, 6vw, 5rem); }
 /* Navigation */
 header { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); }
 nav.wrap { display: flex; align-items: center; gap: 2rem; height: 68px; }
-nav.wrap a { color: var(--muted); text-decoration: none; padding-block: 0.35rem; border-bottom: 1px solid transparent; }
+nav.wrap a { color: var(--muted); text-decoration: none; padding-block: 0.35rem; position: relative; }
+nav.wrap a:not(.name)::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.25s; }
+nav.wrap a:hover::after, nav.wrap a[aria-current]::after { transform: none; }
 nav.wrap a:hover, nav.wrap a[aria-current] { color: var(--text); }
-nav.wrap a[aria-current] { border-color: var(--accent); }
 nav.wrap .name { color: var(--text); font-weight: 500; margin-right: auto; }
 
 /* Hero */
@@ -195,11 +196,55 @@ figcaption { margin-bottom: 1.25rem; }
 
 /* Movement on load and scroll. Off for people who prefer less motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero > * { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-  .hero > :last-child { animation-delay: 0.12s; }
+  /* Changing page: soft fade, and the menu underline slides to the new page */
+  @view-transition { navigation: auto; }
+  nav.wrap a[aria-current]::after { view-transition-name: menu-line; }
+
+  /* On load: heading first, then the rest in reading order */
+  .hero h1, .hero p, .hero .buttons, .page > h1, .tabs, .me > *, .contact > div, .ways a {
+    animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--step, 0) * 80ms) backwards;
+  }
+  .hero p, .tabs, .lead, .ways a:nth-child(1) { --step: 1; }
+  .hero .buttons, .facts, .ways a:nth-child(2) { --step: 2; }
+  .ways a:nth-child(3) { --step: 3; }
+  .ways a:nth-child(4) { --step: 4; }
+
+  /* Skill tiles appear corner to corner, then a highlight passes over them once */
+  .tiles span { --step: calc(var(--col, 0) + var(--row, 0)); position: relative; isolation: isolate; animation: pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(150ms + var(--step) * 70ms) backwards; }
+  .tiles span::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--deep); opacity: 0; animation: flash 0.9s ease-in-out calc(900ms + var(--step) * 110ms); }
+  .tiles span:nth-child(4n + 2) { --col: 1; }
+  .tiles span:nth-child(4n + 3) { --col: 2; }
+  .tiles span:nth-child(4n) { --col: 3; }
+  .tiles span:nth-child(n + 5) { --row: 1; }
+  .tiles span:nth-child(n + 9) { --row: 2; }
+  .tiles span:nth-child(n + 13) { --row: 3; }
+
+  /* On scroll: sections rise in, title lines draw across, chart bars grow */
   @supports (animation-timeline: view()) {
-    .reveal { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    .reveal, .about > div, .quick a, .job, .certs figure, .tech li {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry var(--end, 60%);
+    }
+    .reveal { --end: 35%; }
+    .about > div { --end: 20%; }
+    .quick a:nth-child(2), .certs figure:nth-child(2), .tech li:nth-child(4n + 2) { --end: 73%; }
+    .quick a:nth-child(3), .certs figure:nth-child(3), .tech li:nth-child(4n + 3) { --end: 86%; }
+    .quick a:nth-child(4), .tech li:nth-child(4n) { --end: 100%; }
+    .title::after, .chart dd::before {
+      transform-origin: left;
+      animation: draw linear backwards;
+      animation-timeline: view();
+      animation-range: cover 0% cover 12%;
+    }
+    .chart dd::before { animation-range: cover 5% cover 30%; }
   }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.8); } }
+@keyframes flash { 50% { opacity: 1; } }
+@keyframes draw { from { transform: scaleX(0); } }
