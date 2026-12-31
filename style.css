@@ -84,6 +84,9 @@ nav.wrap .name { color: var(--text); font-weight: 500; margin-right: auto; }
 .big img { width: 100%; }
 .big .text { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3.5rem; margin-top: 1.75rem; }
 .big .text p:first-child { margin-top: 0; }
+.next { margin-top: 5.5rem; }
+.shots { display: grid; grid-template-columns: 7fr 5fr; gap: 1.5rem; }
+.shots img { height: 100%; object-fit: cover; object-position: left top; }
 .pair { display: grid; grid-template-columns: 7fr 5fr; gap: 3.5rem; margin-top: 5.5rem; align-items: start; }
 .pair img { margin-bottom: 1.5rem; }
 
@@ -94,8 +97,14 @@ nav.wrap .name { color: var(--text); font-weight: 500; margin-right: auto; }
 .chart dd::before { content: ""; height: 18px; width: calc(var(--aqi) / 270 * 82%); background: var(--accent); border-radius: 3px; }
 figcaption { margin-bottom: 1.25rem; }
 
-.small { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; margin-top: 5.5rem; }
+.small { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem 3.5rem; margin-top: 5.5rem; }
 .small img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; object-position: top; margin-bottom: 1.5rem; }
+
+.more { margin-top: 5.5rem; font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 350; letter-spacing: -0.035em; }
+.mini { display: grid; grid-template-columns: 6fr 5fr 5fr; gap: 2.5rem; margin-top: 2.5rem; }
+.mini img { height: 240px; width: 100%; object-fit: cover; object-position: top; margin-bottom: 1.25rem; }
+.mini h2 { font-size: 1.35rem; }
+.python { margin-top: 3.5rem; color: var(--muted); max-width: 75ch; }
 
 .paper { margin-top: 2rem; padding: 1.75rem 2rem; background: var(--panel); border-radius: var(--radius); }
 .paper h3 { font-size: 1rem; font-weight: 450; letter-spacing: 0; color: var(--accent); }
@@ -151,12 +160,13 @@ figcaption { margin-bottom: 1.25rem; }
 }
 @media (max-width: 800px) {
   .wrap { width: calc(100% - 2.5rem); }
-  .hero, .pair, .vayu, .small, .big .text, .job, .contact, .certs { grid-template-columns: 1fr; }
+  .hero, .pair, .vayu, .small, .mini, .shots, .big .text, .job, .contact, .certs { grid-template-columns: 1fr; }
   .hero { gap: 3rem; padding-block: 3rem; }
   .hero p { font-size: 1.15rem; }
   .pair, .small { gap: 4rem; }
-  .pair, .vayu, .small { margin-top: 4rem; }
+  .pair, .vayu, .small, .next, .more { margin-top: 4rem; }
   .vayu, .contact { gap: 2.25rem; }
+  .shots img { height: auto; }
   .page { padding-block: 3rem; }
   .tech { grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; }
   nav.wrap { flex-wrap: wrap; height: auto; gap: 0 1.35rem; padding-block: 0.75rem 0.5rem; }

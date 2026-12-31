@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://vedantsajeevannair.github.io/images/kharchaiq.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <header>
@@ -66,6 +66,24 @@
         </article>
       </div>
 
+      <article id="warehouse" class="project big next reveal">
+        <div class="shots">
+          <img src="images/warehouse.webp" width="1440" height="900" alt="WarehouseAI home page with a processed video frame: people boxed and tracked inside a marked zone" loading="lazy">
+          <img src="images/warehouse-incidents.webp" width="1440" height="660" alt="WarehouseAI safety violations page listing zone intrusions and overcrowding waiting for review" loading="lazy">
+        </div>
+        <div class="text">
+          <div>
+            <h2>WarehouseAI</h2>
+            <p class="stack">YOLO11, OpenCV, FastAPI, MySQL, React, TypeScript</p>
+            <p>Checks recorded warehouse video for safety problems. You draw a zone on the camera view and the app follows each person through it.</p>
+          </div>
+          <div>
+            <p>It raises an incident when someone enters a restricted zone or an area gets too crowded. An admin then confirms it or marks it as a false alarm.</p>
+            <p class="links"><a href="https://github.com/vedantsajeevannair/warehouse-ai">WarehouseAI code</a></p>
+          </div>
+        </div>
+      </article>
+
       <article id="vayu" class="project vayu reveal">
         <div>
           <h2>VAYU Air Quality</h2>
@@ -107,7 +125,47 @@
           <p>Upload documents, ask questions and get answers that point to the passages they came from. It combines keyword and vector search.</p>
           <p class="links"><a href="https://github.com/vedantsajeevannair/ragforge">RAGForge code</a></p>
         </article>
+        <article class="project reveal">
+          <img src="images/imdx.webp" width="1200" height="751" alt="IMDX API response with a failure probability, an alert decision and the reasons behind it" loading="lazy">
+          <h2>Transfer Failure Warning</h2>
+          <p class="stack">Python, XGBoost, FastAPI, Docker</p>
+          <p>Predicts whether a file transfer will fail at the moment it starts. The API returns the chance of failure, a decision and the three main reasons. Built for the IMDX internship task.</p>
+          <p class="links"><a href="https://github.com/vedantsajeevannair/imdx-failure-early-warning">Failure warning code</a></p>
+        </article>
+        <article class="project reveal">
+          <img src="images/nexusai.webp" width="1200" height="750" alt="NexusAI dashboard with shortcuts for chat, documents, writing, email and meeting notes" loading="lazy">
+          <h2>NexusAI</h2>
+          <p class="stack">React, TypeScript, Express, MongoDB, Firebase</p>
+          <p>An AI workspace that puts chat, document analysis, writing help, goals and meeting notes in one place.</p>
+          <p class="links"><a href="https://github.com/vedantsajeevannair/ai-virtual-assistant">NexusAI code</a></p>
+        </article>
       </div>
+
+      <h2 class="more">Smaller projects</h2>
+      <div class="mini">
+        <article class="project reveal">
+          <img src="images/intrusion.webp" width="1000" height="633" alt="Intrusion detector report showing alerts for each stage of a simulated attack" loading="lazy">
+          <h2>Intrusion Detector</h2>
+          <p class="stack">Python, XGBoost, scikit-learn</p>
+          <p>A team course project. It spots stolen logins from unusual user behaviour, tested on simulated network data.</p>
+          <p class="links"><a href="https://github.com/vedantsajeevannair/G73-Change-Healthcare-UBA-Detector">Detector code</a></p>
+        </article>
+        <article class="project reveal">
+          <img src="images/todo.webp" width="1000" height="625" alt="To-do app with tasks, priorities, due dates and a progress bar" loading="lazy">
+          <h2>To-Do and Notes</h2>
+          <p class="stack">React, Vite</p>
+          <p>Tasks with priorities and due dates, plus searchable notes. Everything stays saved in the browser.</p>
+          <p class="links"><a href="https://github.com/vedantsajeevannair/unlox-week04-react-project">To-do code</a></p>
+        </article>
+        <article class="project reveal">
+          <img src="images/landing.webp" width="1000" height="625" alt="Landing page for a made-up headphone brand called Aura Pulse" loading="lazy">
+          <h2>Product Landing Page</h2>
+          <p class="stack">HTML, Tailwind CSS, JavaScript</p>
+          <p>A responsive page for a made-up headphone brand, with a mobile menu and an order form.</p>
+          <p class="links"><a href="https://github.com/vedantsajeevannair/responsive-product-landing-page">Landing page code</a></p>
+        </article>
+      </div>
+      <p class="python">Small Python programs: <a href="https://github.com/vedantsajeevannair/POMODORO-START">Pomodoro timer</a>, <a href="https://github.com/vedantsajeevannair/FLASH-CARD-PROJECT">French flash cards</a>, <a href="https://github.com/vedantsajeevannair/quizzler-app-start">quiz app</a>, <a href="https://github.com/vedantsajeevannair/US-GAMES-PYTHON-PROJECT">US states game</a> and <a href="https://github.com/vedantsajeevannair/pdf-merger">PDF merger</a>.</p>
     </div>
   </main>
 </body>
