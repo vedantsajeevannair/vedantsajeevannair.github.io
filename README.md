@@ -4,6 +4,7 @@ My portfolio website: https://vedantsajeevannair.github.io
 
 Built with plain HTML and CSS. There is no build step: open `index.html` in a browser, edit, and push.
 
-- `index.html` - all the content
+- `index.html` - home page
+- `stack.html` - skills and the projects that use them
 - `style.css` - colours, layout, mobile and dark mode
-- `images/` - project screenshots
+- `images/`, `icons/`, `fonts/` - pictures, skill icons and the font

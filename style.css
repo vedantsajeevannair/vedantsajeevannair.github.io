@@ -131,3 +131,25 @@ figcaption { margin-bottom: 1.25rem; font-weight: 550; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+/* Stack page */
+nav a[aria-current] { color: var(--accent); font-weight: 550; }
+.more { margin-top: 2.5rem; }
+.stack-page { padding-block: 4.5rem 5rem; }
+.intro { margin: 1rem 0 2rem; font-size: 1.175rem; color: var(--muted); }
+.group { display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem 3.5rem; padding-block: 4rem 0; }
+.group h2 { font-size: 1.5rem; margin: 0; }
+.tech { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 3.5rem; }
+.tech li { display: grid; grid-template-columns: 32px 1fr; column-gap: 1rem; align-content: start; }
+.tech li > * { grid-column: 2; }
+.tech .icon { grid-column: 1; grid-row: 1 / 4; width: 30px; height: 30px; background: var(--accent); mask: var(--icon) center / contain no-repeat; }
+.tech h3 { font-size: 1.2rem; letter-spacing: -0.015em; margin-bottom: 0.25rem; }
+.tech .used { color: var(--muted); font-size: 0.95rem; }
+.subjects { max-width: 62ch; }
+
+@media (max-width: 800px) {
+  .stack-page { padding-block: 2.5rem 3rem; }
+  .group { grid-template-columns: 1fr; padding-top: 3.25rem; }
+  .stack-page .button { padding: 0.5rem 0.85rem; font-size: 0.95rem; }
+}
+@media (max-width: 600px) { .tech { grid-template-columns: 1fr; gap: 2rem; } }
