@@ -20,19 +20,19 @@
 }
 
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; background: var(--bg); }
+html { scroll-behavior: smooth; scroll-padding-top: 110px; background: var(--bg); }
 body { font-family: "Geist", system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6; color: var(--text); }
 img { display: block; max-width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
 a { color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1px; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 h1, h2, h3 { line-height: 1.12; font-weight: 350; letter-spacing: -0.035em; text-wrap: balance; }
-h3 { font-size: 1.6rem; font-weight: 450; letter-spacing: -0.025em; }
+h2, h3 { font-size: 1.6rem; font-weight: 450; letter-spacing: -0.025em; }
 .wrap { width: min(1320px, 100% - 4rem); margin-inline: auto; }
 section { padding-block: clamp(3rem, 6vw, 5rem); }
 
 /* Section title with a line running across the page */
 .title { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2.75rem; }
-.title h2 { font-size: clamp(2rem, 4vw, 2.9rem); }
+.title h2 { font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 350; letter-spacing: -0.035em; }
 .title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .title .count { order: 1; color: var(--muted); font-size: 0.95rem; }
 
@@ -104,15 +104,22 @@ figcaption { margin-bottom: 1.25rem; }
 .job .when { margin-top: 0.3rem; }
 
 /* Contact */
-.contact h2 { font-size: clamp(2rem, 4vw, 2.9rem); margin-bottom: 1rem; }
-.contact p { color: var(--muted); }
-.contact .wrap { border-top: 1px solid var(--line); padding-top: clamp(3rem, 6vw, 5rem); }
-.message { display: inline-block; margin: 1.75rem 0; font-size: clamp(1.25rem, 4.4vw, 3rem); font-weight: 350; letter-spacing: -0.035em; }
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; background: var(--deep); border-radius: var(--radius); padding: clamp(1.5rem, 5vw, 4.5rem); }
+.page .contact h1 { font-size: clamp(2.1rem, 4.4vw, 3.5rem); }
+.contact p { margin-top: 1.25rem; font-size: 1.15rem; color: #d9cdf0; max-width: 40ch; }
+.ways { display: grid; gap: 0.75rem; }
+.ways a { display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.25rem; background: var(--bg); border-radius: var(--radius); color: var(--muted); text-decoration: none; transition: transform 0.2s; }
+.ways a:hover { transform: translateX(6px); }
+.ways span { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
+.ways strong { display: block; color: var(--text); font-weight: 500; font-size: 1.1rem; }
+.ways .icon { width: 28px; height: 28px; flex: none; }
+.ways .arrow { width: 20px; height: 20px; }
 
-/* Stack page */
-.stack-page { padding-block: 4.5rem 5rem; }
-.stack-page h1 { font-size: clamp(2.3rem, 5vw, 3.75rem); }
-.stack-page h1 span { color: var(--muted); }
+/* Projects, experience, stack and contact pages */
+.page { padding-block: 4.5rem 5rem; }
+.page h1 { font-size: clamp(2.3rem, 5vw, 3.75rem); }
+.page > h1 + article, .page > h1 + .job { margin-top: 3.5rem; }
+.page h1 span { color: var(--muted); }
 .tabs { display: flex; gap: 2rem; margin-top: 3rem; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
 .tabs a { color: var(--muted); text-decoration: none; white-space: nowrap; padding-bottom: 0.9rem; border-bottom: 1px solid transparent; }
 .tabs a:hover { color: var(--text); border-color: var(--accent); }
@@ -132,16 +139,16 @@ figcaption { margin-bottom: 1.25rem; }
 }
 @media (max-width: 800px) {
   .wrap { width: calc(100% - 2.5rem); }
-  .hero, .pair, .vayu, .small, .big .text, .job { grid-template-columns: 1fr; }
+  .hero, .pair, .vayu, .small, .big .text, .job, .contact { grid-template-columns: 1fr; }
   .hero { gap: 3rem; padding-block: 3rem; }
   .hero p { font-size: 1.15rem; }
   .pair, .small { gap: 4rem; }
   .pair, .vayu, .small { margin-top: 4rem; }
-  .vayu { gap: 2.25rem; }
-  .stack-page { padding-block: 3rem; }
+  .vayu, .contact { gap: 2.25rem; }
+  .page { padding-block: 3rem; }
   .tech { grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; }
-  nav.wrap { gap: 1.1rem; }
-  nav.wrap .wide { display: none; }
+  nav.wrap { flex-wrap: wrap; height: auto; gap: 0 1.35rem; padding-block: 0.75rem 0.5rem; }
+  nav.wrap .name { width: 100%; }
 }
 
 /* Movement on load and scroll. Off for people who prefer less motion. */
