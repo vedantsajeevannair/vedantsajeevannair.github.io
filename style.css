@@ -1,0 +1,133 @@
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Colours: one accent, used everywhere */
+:root {
+  color-scheme: light dark;
+  --bg: #f6f8f7;
+  --panel: #e9eeec;
+  --text: #17201d;
+  --muted: #53605b;
+  --line: #d3dbd8;
+  --accent: #0b6b4f;
+  --on-accent: #f6fbf9;
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101513;
+    --panel: #19201d;
+    --text: #e8edeb;
+    --muted: #a2aeaa;
+    --line: #2c3632;
+    --accent: #5cc7a1;
+    --on-accent: #0b1a14;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  font-family: "Geist", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+img { display: block; max-width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -0.03em; font-weight: 650; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); margin-bottom: 2.5rem; }
+h3 { font-size: 1.5rem; }
+.wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+section { padding-block: clamp(3.5rem, 8vw, 6rem); }
+
+/* Navigation */
+header { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav { display: flex; align-items: center; gap: 1.75rem; height: 64px; }
+nav a { color: var(--text); text-decoration: none; font-size: 0.975rem; }
+nav a:hover { color: var(--accent); }
+nav .name { font-weight: 650; margin-right: auto; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 5fr 6fr; gap: 3.5rem; align-items: center; padding-block: 4.5rem 5rem; }
+h1 { font-size: clamp(2.4rem, 4.6vw, 3.6rem); }
+.hero p { margin: 1.25rem 0 2rem; font-size: 1.175rem; color: var(--muted); max-width: 44ch; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.button {
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.15s;
+}
+.button.main { background: var(--accent); color: var(--on-accent); }
+.button:hover { transform: translateY(-2px); }
+.button:active { transform: translateY(1px); }
+
+/* Projects */
+.stack { color: var(--muted); font-size: 0.95rem; }
+.project p { margin-top: 0.75rem; max-width: 62ch; }
+.links { display: flex; gap: 1.25rem; font-weight: 550; }
+.big img { width: 100%; }
+.big .text { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3.5rem; margin-top: 1.75rem; }
+.big .text p:first-child { margin-top: 0; }
+.pair { display: grid; grid-template-columns: 7fr 5fr; gap: 3.5rem; margin-top: 5.5rem; align-items: start; }
+.pair img { margin-bottom: 1.5rem; }
+
+.vayu { display: grid; grid-template-columns: 5fr 7fr; gap: 3.5rem; align-items: center; background: var(--panel); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 3.5rem); margin-top: 5.5rem; }
+.chart { display: grid; grid-template-columns: auto 1fr; gap: 0.45rem 0.9rem; align-items: center; font-size: 0.95rem; }
+.chart dt { text-align: right; }
+.chart dd { display: flex; align-items: center; gap: 0.6rem; font-variant-numeric: tabular-nums; }
+.chart dd::before { content: ""; height: 18px; width: calc(var(--aqi) / 270 * 82%); background: var(--accent); border-radius: 3px; }
+figcaption { margin-bottom: 1.25rem; font-weight: 550; }
+
+.small { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; margin-top: 5.5rem; }
+.small img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; object-position: top; margin-bottom: 1.5rem; }
+
+/* Experience and skills */
+.job { display: grid; grid-template-columns: 220px 1fr; gap: 0.5rem 3.5rem; }
+.job + .job { margin-top: 3rem; }
+.job p { margin-top: 0.5rem; max-width: 65ch; }
+.job .when { color: var(--muted); margin-top: 0.2rem; }
+.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 3.5rem; }
+.skills h3 { font-size: 1.125rem; letter-spacing: -0.01em; margin-bottom: 0.4rem; }
+.skills p { color: var(--muted); }
+
+/* Contact */
+.contact { border-top: 1px solid var(--line); }
+.contact h2 { margin-bottom: 1rem; }
+.contact p { max-width: 55ch; color: var(--muted); }
+.message { display: inline-block; margin: 1.75rem 0; font-size: clamp(1.1rem, 3.4vw, 2rem); font-weight: 600; letter-spacing: -0.02em; }
+
+/* Phones and small tablets: everything becomes one column */
+@media (max-width: 800px) {
+  .hero, .pair, .vayu, .small, .big .text, .job { grid-template-columns: 1fr; }
+  .hero { gap: 2.5rem; padding-block: 2.5rem 3rem; }
+  .pair, .small { gap: 4rem; }
+  .pair, .vayu, .small { margin-top: 4rem; }
+  .vayu { gap: 2.25rem; }
+  .skills { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  nav { gap: 1.1rem; }
+  nav .wide { display: none; }
+}
+@media (max-width: 480px) { .skills { grid-template-columns: 1fr; } }
+
+/* Projects fade in as you reach them. Off for people who prefer less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero > * { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .hero > :last-child { animation-delay: 0.12s; }
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
