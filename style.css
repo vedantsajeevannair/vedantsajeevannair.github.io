@@ -70,6 +70,11 @@ nav.wrap .name { color: var(--text); font-weight: 500; margin-right: auto; }
 .tiles .on .icon { background: var(--text); }
 .tiles .icon { width: 42%; height: 42%; }
 
+/* Introduction under the hero */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; padding-block: 1rem 5rem; }
+.about h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 350; }
+.about p { margin-top: 1.1rem; font-size: 1.125rem; color: var(--muted); max-width: 58ch; }
+
 /* Four quick project links under the hero */
 .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; padding-bottom: 3rem; }
 .quick a { border-top: 1px solid var(--line); padding-top: 1.25rem; text-decoration: none; color: var(--muted); font-size: 1rem; line-height: 1.5; transition: border-color 0.25s; }
@@ -159,7 +164,8 @@ figcaption { margin-bottom: 1.25rem; }
 }
 @media (max-width: 800px) {
   .wrap { width: calc(100% - 2.5rem); }
-  .hero, .pair, .vayu, .small, .mini, .shots, .big .text, .job, .contact, .certs { grid-template-columns: 1fr; }
+  .hero, .about, .pair, .vayu, .small, .mini, .shots, .big .text, .job, .contact, .certs { grid-template-columns: 1fr; }
+  .about { gap: 2.75rem; padding-block: 0 3.5rem; }
   .hero { gap: 3rem; padding-block: 3rem; }
   .hero p { font-size: 1.15rem; }
   .pair, .small { gap: 4rem; }
