@@ -151,7 +151,6 @@ figcaption { margin-bottom: 1.25rem; }
 .tech h3 { font-size: 1.2rem; margin-bottom: 0.35rem; }
 .tech p { font-size: 0.975rem; line-height: 1.5; color: var(--muted); }
 .tech .used { margin-top: 0.5rem; }
-.subjects { max-width: 70ch; color: var(--muted); }
 
 /* Smaller screens */
 @media (max-width: 1000px) {
