@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://vedantsajeevannair.github.io/images/kharchaiq.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header>
@@ -27,12 +27,11 @@
 
   <main id="top">
     <div class="wrap stack-page">
-      <h1>Stack</h1>
-      <p class="intro">What I build with, and the projects where I used it.</p>
-      <div class="buttons"><a class="button" href="#languages">Languages</a><a class="button" href="#web">Web development</a><a class="button" href="#data">Data analysis</a><a class="button" href="#ai">Machine learning and AI</a><a class="button" href="#tools">Tools</a></div>
+      <h1>What I build with, <span>and the projects where I used it.</span></h1>
+      <nav class="tabs" aria-label="Skill groups"><a href="#languages">Languages</a><a href="#web">Web development</a><a href="#data">Data analysis</a><a href="#ai">Machine learning and AI</a><a href="#tools">Tools</a></nav>
 
       <section id="languages" class="group">
-        <h2>Languages</h2>
+        <div class="title"><h2>Languages</h2><span class="count">5</span></div>
         <ul class="tech">
           <li>
             <span class="icon" style="--icon: url(icons/python.svg)"></span>
@@ -61,14 +60,14 @@
           <li>
             <span class="icon" style="--icon: url(icons/css.svg)"></span>
             <h3>CSS</h3>
-            <p>Layout, mobile screens and dark mode</p>
+            <p>Layout, grids and mobile screens</p>
             <p class="used">Used in <a href="https://github.com/vedantsajeevannair/vedantsajeevannair.github.io">this website</a>, <a href="https://github.com/vedantsajeevannair/jobtrail">JobTrail</a>, <a href="https://github.com/vedantsajeevannair/kharchaiq">KharchaIQ</a></p>
           </li>
         </ul>
       </section>
 
       <section id="web" class="group">
-        <h2>Web development</h2>
+        <div class="title"><h2>Web development</h2><span class="count">6</span></div>
         <ul class="tech">
           <li>
             <span class="icon" style="--icon: url(icons/react.svg)"></span>
@@ -110,7 +109,7 @@
       </section>
 
       <section id="data" class="group">
-        <h2>Data analysis</h2>
+        <div class="title"><h2>Data analysis</h2><span class="count">6</span></div>
         <ul class="tech">
           <li>
             <span class="icon" style="--icon: url(icons/pandas.svg)"></span>
@@ -151,7 +150,7 @@
       </section>
 
       <section id="ai" class="group">
-        <h2>Machine learning and AI</h2>
+        <div class="title"><h2>Machine learning and AI</h2><span class="count">4</span></div>
         <ul class="tech">
           <li>
             <span class="icon" style="--icon: url(icons/scikitlearn.svg)"></span>
@@ -181,7 +180,7 @@
       </section>
 
       <section id="tools" class="group">
-        <h2>Tools</h2>
+        <div class="title"><h2>Tools</h2><span class="count">5</span></div>
         <ul class="tech">
           <li>
             <span class="icon" style="--icon: url(icons/git.svg)"></span>
@@ -215,7 +214,7 @@
       </section>
 
       <section class="group">
-        <h2>Computer science</h2>
+        <div class="title"><h2>Computer science</h2></div>
         <p class="subjects">Data structures and algorithms, object-oriented programming, databases, operating systems, computer networks, agile methodology, probability and statistics.</p>
       </section>
     </div>

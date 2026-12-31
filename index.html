@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://vedantsajeevannair.github.io/images/kharchaiq.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header>
@@ -28,20 +28,44 @@
   <main id="top">
     <div class="hero wrap">
       <div>
-        <h1>I build web apps and work with data.</h1>
-        <p>I'm Vedant, a final-year Computer Science student at SIT Pune, looking for software and data roles from 2027.</p>
+        <h1>Hi, I'm Vedant.</h1>
+        <p>I build web apps and work with data. Final-year Computer Science at SIT Pune, looking for software and data roles from 2027.</p>
         <div class="buttons">
           <a class="button main" href="#projects">See projects</a>
           <a class="button" href="Vedant_Nair_Resume.pdf">Resume (PDF)</a>
         </div>
       </div>
-      <img src="images/kharchaiq.webp" width="1400" height="875" alt="KharchaIQ dashboard showing monthly spending, a category chart and a six-month bar chart" fetchpriority="high">
+      <div class="tiles" aria-hidden="true">
+        <span><i class="icon" style="--icon: url(icons/python.svg)"></i></span>
+        <span class="on"><i class="icon" style="--icon: url(icons/react.svg)"></i></span>
+        <span class="on"><i class="icon" style="--icon: url(icons/database.svg)"></i></span>
+        <span><i class="icon" style="--icon: url(icons/nodedotjs.svg)"></i></span>
+        <span><i class="icon" style="--icon: url(icons/javascript.svg)"></i></span>
+        <span class="on"><i class="icon" style="--icon: url(icons/fastapi.svg)"></i></span>
+        <span><i class="icon" style="--icon: url(icons/pandas.svg)"></i></span>
+        <span><i class="icon" style="--icon: url(icons/express.svg)"></i></span>
+        <span><i class="icon" style="--icon: url(icons/docker.svg)"></i></span>
+        <span><i class="icon" style="--icon: url(icons/langchain.svg)"></i></span>
+        <span class="on"><i class="icon" style="--icon: url(icons/scikitlearn.svg)"></i></span>
+        <span><i class="icon" style="--icon: url(icons/git.svg)"></i></span>
+        <span><i class="icon" style="--icon: url(icons/html5.svg)"></i></span>
+        <span><i class="icon" style="--icon: url(icons/mysql.svg)"></i></span>
+        <span class="on"><i class="icon" style="--icon: url(icons/chart-bar.svg)"></i></span>
+        <span><i class="icon" style="--icon: url(icons/css.svg)"></i></span>
+      </div>
+    </div>
+
+    <div class="quick wrap">
+      <a href="#lumen"><strong>LUMEN</strong>Finds road damage from a photo and sends it to the right department.</a>
+      <a href="#churn"><strong>Customer Churn</strong>Predicts which customers are likely to leave.</a>
+      <a href="#jobtrail"><strong>JobTrail</strong>Tracks job applications from wishlist to offer.</a>
+      <a href="#vayu"><strong>VAYU</strong>Shows air quality across 12 Indian cities in Tableau.</a>
     </div>
 
     <section id="projects" class="wrap">
-      <h2>Projects</h2>
+      <div class="title"><h2>Projects</h2></div>
 
-      <article class="project big reveal">
+      <article id="lumen" class="project big reveal">
         <a href="https://140-238-246-75.sslip.io"><img src="images/lumen.webp" width="1600" height="900" alt="LUMEN home page: Detect road damage from a photo, fix it accountably" loading="lazy"></a>
         <div class="text">
           <div>
@@ -57,14 +81,14 @@
       </article>
 
       <div class="pair">
-        <article class="project reveal">
+        <article id="churn" class="project reveal">
           <img src="images/churn.webp" width="1440" height="900" alt="Churn app history page listing customers with their churn probability and risk level" loading="lazy">
           <h3>Customer Churn Prediction</h3>
           <p class="stack">Python, XGBoost, scikit-learn, FastAPI, React, Docker</p>
           <p>Predicts which customers are likely to leave. I compared three models on 505K+ records. XGBoost reached 0.953 ROC-AUC and 99.3% recall on held-out data. The app scores one customer or a whole CSV file.</p>
           <p class="links"><a href="https://github.com/vedantsajeevannair/customer-churn-prediction">Churn code</a></p>
         </article>
-        <article class="project reveal">
+        <article id="jobtrail" class="project reveal">
           <img src="images/jobtrail.webp" width="800" height="560" alt="JobTrail dashboard with counts per status and a table of job applications" loading="lazy">
           <h3>JobTrail</h3>
           <p class="stack">React, Node.js, Express, SQLite, JWT</p>
@@ -73,7 +97,7 @@
         </article>
       </div>
 
-      <article class="project vayu reveal">
+      <article id="vayu" class="project vayu reveal">
         <div>
           <h3>VAYU Air Quality</h3>
           <p class="stack">Tableau, SQL</p>
@@ -101,7 +125,7 @@
 
       <div class="small">
         <article class="project reveal">
-          <img src="images/kharchaiq-categories.webp" width="779" height="441" alt="KharchaIQ spending by category chart" loading="lazy">
+          <img src="images/kharchaiq.webp" width="1400" height="875" alt="KharchaIQ dashboard with monthly spending and category charts" loading="lazy">
           <h3>KharchaIQ</h3>
           <p class="stack">React, Express, PostgreSQL, FastAPI, LangGraph</p>
           <p>An expense tracker with budgets and an AI assistant that answers questions like "How much did I spend on food last month?"</p>
@@ -118,7 +142,7 @@
     </section>
 
     <section id="experience" class="wrap">
-      <h2>Experience and education</h2>
+      <div class="title"><h2>Experience and education</h2></div>
       <div class="job">
         <p class="when">Jun 2026 to Jul 2026</p>
         <div>
@@ -140,19 +164,6 @@
           <p>Symbiosis Institute of Technology, Pune.</p>
         </div>
       </div>
-    </section>
-
-    <section id="skills" class="wrap">
-      <h2>Skills</h2>
-      <div class="skills">
-        <div><h3>Languages</h3><p>Python, JavaScript, SQL, HTML, CSS</p></div>
-        <div><h3>Web</h3><p>React, Node.js, Express, FastAPI, REST APIs, JWT</p></div>
-        <div><h3>Data</h3><p>Pandas, NumPy, Matplotlib, Seaborn, Excel, Tableau</p></div>
-        <div><h3>Machine learning</h3><p>scikit-learn, regression, classification, model evaluation</p></div>
-        <div><h3>Generative AI</h3><p>RAG, LangChain, LangGraph</p></div>
-        <div><h3>Tools</h3><p>Git, GitHub, Docker, MySQL, Postman</p></div>
-      </div>
-      <p class="links more"><a href="stack.html">See which project uses each skill</a></p>
     </section>
 
     <section id="contact" class="contact">
